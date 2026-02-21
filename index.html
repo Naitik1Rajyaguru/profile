@@ -4,12 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Naitik Rajyaguru | Software Engineer</title>
-    <!-- Google Fonts: Space Grotesk for a modern tech vibe -->
     <link
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Font Awesome for Icons -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -17,10 +15,9 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- Three.js Canvas Background -->
+    <!-- Interactive 3D Canvas -->
     <canvas id="bg-canvas"></canvas>
 
-    <!-- Navigation -->
     <nav>
       <div class="nav-container">
         <div class="logo">NR.</div>
@@ -28,6 +25,7 @@
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
           <a href="#education">Education</a>
         </div>
         <button id="theme-toggle" class="theme-btn">
@@ -37,9 +35,9 @@
     </nav>
 
     <main>
-      <!-- Hero / Summary Section -->
+      <!-- Hero Section -->
       <section id="about" class="hero">
-        <div class="hero-content glass-card">
+        <div class="hero-content glass-card tilt-card">
           <h1 class="glitch" data-text="Naitik Rajyaguru">Naitik Rajyaguru</h1>
           <h2 class="subtitle">
             Software Engineer | Full Stack & AI Integrator
@@ -52,12 +50,8 @@
             <span><i class="fas fa-phone"></i> 9924254848</span>
           </div>
           <div class="social-links">
-            <a href="https://github.com/Naitik1Rajyaguru" target="_blank"
-              ><i class="fab fa-github"></i> GitHub</a
-            >
-            <a
-              href="https://www.linkedin.com/in/naitik-rajyaguru/"
-              target="_blank"
+            <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="#" target="_blank"
               ><i class="fab fa-linkedin"></i> LinkedIn</a
             >
           </div>
@@ -66,67 +60,63 @@
             <strong>Full Stack Development, AI-powered systems,</strong> and
             <strong>back-end modernization</strong>. Skilled in building
             scalable microservices architectures, high-performance REST APIs,
-            and WCAG-compliant applications. Proven impact in improving system
-            performance, reducing API costs, and implementing automated CI/CD
-            pipelines.
+            and WCAG-compliant applications.
           </p>
+          <div class="instruction-hint">
+            <i class="fas fa-mouse-pointer"></i>
+            <em
+              >Move your mouse over the background and click to trigger a 3D
+              shockwave!</em
+            >
+          </div>
         </div>
       </section>
 
-      <!-- Skills Section -->
+      <!-- Skills -->
       <section id="skills" class="section">
         <h2 class="section-title">Technical Arsenal</h2>
         <div class="skills-grid">
-          <div class="skill-category glass-card">
+          <div class="skill-category glass-card tilt-card">
             <h3><i class="fas fa-code"></i> Languages</h3>
             <div class="tags">
               <span>Python</span><span>C++</span><span>JavaScript</span
               ><span>PHP</span>
             </div>
           </div>
-          <div class="skill-category glass-card">
+          <div class="skill-category glass-card tilt-card">
             <h3><i class="fas fa-layer-group"></i> Frameworks</h3>
             <div class="tags">
               <span>React</span><span>.NET Core</span><span>Angular</span>
             </div>
           </div>
-          <div class="skill-category glass-card">
+          <div class="skill-category glass-card tilt-card">
             <h3><i class="fas fa-sitemap"></i> Architecture</h3>
             <div class="tags">
-              <span>Microservices</span><span>Layered Arch</span
-              ><span>REST APIs</span><span>OAuth 2.0</span><span>RAG</span>
+              <span>Microservices</span><span>REST APIs</span
+              ><span>OAuth 2.0</span><span>RAG</span>
             </div>
           </div>
-          <div class="skill-category glass-card">
+          <div class="skill-category glass-card tilt-card">
             <h3><i class="fas fa-database"></i> Databases</h3>
             <div class="tags">
-              <span>MySQL</span><span>MongoDB</span
-              ><span>Vector Databases</span>
+              <span>MySQL</span><span>MongoDB</span><span>Vector DBs</span>
             </div>
           </div>
-          <div class="skill-category glass-card">
-            <h3><i class="fas fa-cogs"></i> DevOps & Testing</h3>
+          <div class="skill-category glass-card tilt-card">
+            <h3><i class="fas fa-cogs"></i> DevOps & Tools</h3>
             <div class="tags">
-              <span>Git</span><span>GitHub Actions</span><span>Selenium</span
-              ><span>Unit Testing</span>
-            </div>
-          </div>
-          <div class="skill-category glass-card">
-            <h3><i class="fas fa-wrench"></i> Tools</h3>
-            <div class="tags">
-              <span>JIRA</span><span>Copilot</span><span>Figma AI</span
-              ><span>MCP</span>
+              <span>GitHub Actions</span><span>Selenium</span
+              ><span>Figma AI</span><span>Copilot</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Experience Section -->
+      <!-- Experience -->
       <section id="experience" class="section">
         <h2 class="section-title">Experience</h2>
         <div class="timeline">
-          <!-- Job 1 -->
-          <div class="timeline-item glass-card">
+          <div class="timeline-item glass-card tilt-card">
             <div class="timeline-date">May 2025 – Present</div>
             <h3>Software Engineer – Full Stack LMS Modernization</h3>
             <h4>Zeus Learning Pvt. Ltd.</h4>
@@ -134,71 +124,122 @@
               <li>
                 Architected and delivered a scalable LMS using
                 <strong>React and .NET Core microservices</strong>, integrating
-                legacy PHP and Backbone modules into a layered architecture.
+                legacy PHP into a layered architecture.
               </li>
               <li>
-                Enhanced API performance and optimized database queries,
-                improving system response time by
+                Enhanced API performance, improving system response time by
                 <span class="highlight">35%</span>.
               </li>
               <li>
-                Ensured full <strong>WCAG compliance</strong> and established
-                automated <strong>CI/CD pipelines</strong> using GitHub Actions,
+                Ensured WCAG compliance and established CI/CD pipelines,
                 reducing deployment time by <span class="highlight">40%</span>.
               </li>
             </ul>
           </div>
-          <!-- Job 2 -->
-          <div class="timeline-item glass-card">
+          <div class="timeline-item glass-card tilt-card">
             <div class="timeline-date">Jun 2024 – May 2025</div>
             <h3>Software Engineer – AI Tools Platform</h3>
             <h4>Zeus Learning Pvt. Ltd.</h4>
             <ul>
               <li>
-                Designed and built a multi-feature AI platform leveraging
+                Designed a multi-feature AI platform leveraging
                 <strong>OpenAI APIs</strong> and vector databases using
-                <strong>RAG architecture</strong> (text-to-speech, translation,
-                captions).
+                <strong>RAG architecture</strong>.
               </li>
               <li>
                 Reduced API operational costs by
-                <span class="highlight">30%</span> through semantic caching and
-                prompt optimization, decreasing response latency by
-                <span class="highlight">25%</span>.
-              </li>
-              <li>
-                Implemented secure <strong>OAuth 2.0</strong> authentication and
-                optimized MongoDB schema for multi-tenant deployments.
+                <span class="highlight">30%</span> through semantic caching,
+                decreasing latency by 25%.
               </li>
             </ul>
           </div>
-          <!-- Job 3 -->
-          <div class="timeline-item glass-card">
+          <div class="timeline-item glass-card tilt-card">
             <div class="timeline-date">Jan 2024 – May 2024</div>
             <h3>Software Engineering Intern</h3>
             <h4>Zeus Learning Pvt. Ltd.</h4>
             <ul>
               <li>
                 Automated end-to-end regression testing using
-                <strong>Selenium</strong>, significantly reducing manual QA
-                effort and improving release stability.
+                <strong>Selenium</strong>, reducing manual QA effort.
               </li>
               <li>
                 Contributed to full-stack feature development using
                 <strong>Angular, .NET APIs, and MySQL</strong>.
-              </li>
-              <li>
-                Participated in structured code reviews and agile sprint cycles
-                to improve code quality.
               </li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- Education & Achievements Section -->
+      <!-- Projects -->
+      <section id="projects" class="section">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+          <div class="project-card glass-card tilt-card">
+            <div class="project-icon"><i class="fas fa-brain"></i></div>
+            <h3>Suicide Prediction Model</h3>
+            <ul class="project-details">
+              <li>
+                Processed people's sentiment text data using
+                <strong>NLP</strong> techniques.
+              </li>
+              <li>
+                Implemented and evaluated various
+                <strong>Supervised Machine Learning</strong> algorithms to
+                predict suicide risk factors effectively.
+              </li>
+            </ul>
+            <div class="tags">
+              <span>NLP</span><span>Machine Learning</span><span>Python</span>
+            </div>
+          </div>
+          <div class="project-card glass-card tilt-card">
+            <div class="project-icon">
+              <i class="fas fa-envelope-open-text"></i>
+            </div>
+            <h3>Auto News Mailer</h3>
+            <ul class="project-details">
+              <li>
+                Developed a user-friendly GUI for login details using Python's
+                <strong>Tkinter</strong>.
+              </li>
+              <li>
+                Performed automated web scraping on news websites using
+                <strong>BeautifulSoup</strong> to fetch and deliver the latest
+                updates.
+              </li>
+            </ul>
+            <div class="tags">
+              <span>Python</span><span>Tkinter</span><span>BeautifulSoup</span>
+            </div>
+          </div>
+          <div class="project-card glass-card tilt-card">
+            <div class="project-icon"><i class="fas fa-film"></i></div>
+            <h3>Movie Recommendation Engine</h3>
+            <ul class="project-details">
+              <li>
+                Utilized pre-available movie datasets containing cast, crew, and
+                metadata.
+              </li>
+              <li>
+                Calculated <strong>similarity measures</strong> to recommend
+                related movies to users.
+              </li>
+              <li>
+                Built an interactive frontend using Python
+                <strong>Streamlit</strong> to display results.
+              </li>
+            </ul>
+            <div class="tags">
+              <span>Streamlit</span><span>Pandas</span><span>Data Science</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education, Achievements & Hobbies -->
       <section id="education" class="section split-section">
-        <div class="half-section glass-card">
+        <div class="glass-card tilt-card flex-col">
           <h2 class="section-title">Education</h2>
           <div class="edu-item">
             <h3>B.Tech in Computer Science</h3>
@@ -207,7 +248,7 @@
           </div>
         </div>
 
-        <div class="half-section glass-card">
+        <div class="glass-card tilt-card flex-col">
           <h2 class="section-title">Achievements</h2>
           <ul class="achievements-list">
             <li>
@@ -220,14 +261,21 @@
             </li>
             <li>
               <i class="fas fa-laptop-code"></i> Solved
-              <strong>500+ problems</strong> across LeetCode and Codeforces
+              <strong>500+ problems</strong> on LeetCode & Codeforces
             </li>
+          </ul>
+        </div>
+
+        <div class="glass-card tilt-card flex-col">
+          <h2 class="section-title">Hobbies</h2>
+          <ul class="achievements-list">
+            <li><i class="fas fa-gamepad"></i> Gaming</li>
+            <li><i class="fas fa-video"></i> Watching Movies & Cinema</li>
           </ul>
         </div>
       </section>
     </main>
 
-    <!-- Three.js CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
     <script src="script.js"></script>
   </body>
