@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naitik Rajyaguru | Software Engineer</title>
+    <!-- Google Fonts: Space Grotesk for a modern tech vibe -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Three.js Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <div class="logo">NR.</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+        </div>
+        <button id="theme-toggle" class="theme-btn">
+          <i class="fas fa-sun" id="theme-icon"></i>
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero / Summary Section -->
+      <section id="about" class="hero">
+        <div class="hero-content glass-card">
+          <h1 class="glitch" data-text="Naitik Rajyaguru">Naitik Rajyaguru</h1>
+          <h2 class="subtitle">
+            Software Engineer | Full Stack & AI Integrator
+          </h2>
+          <div class="contact-info">
+            <span><i class="fas fa-map-marker-alt"></i> Gujarat, India</span>
+            <span
+              ><i class="fas fa-envelope"></i> naitikrajyaguru@gmail.com</span
+            >
+            <span><i class="fas fa-phone"></i> 9924254848</span>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/Naitik1Rajyaguru" target="_blank"
+              ><i class="fab fa-github"></i> GitHub</a
+            >
+            <a
+              href="https://www.linkedin.com/in/naitik-rajyaguru/"
+              target="_blank"
+              ><i class="fab fa-linkedin"></i> LinkedIn</a
+            >
+          </div>
+          <p class="summary">
+            Software Engineer with 2+ years of experience in
+            <strong>Full Stack Development, AI-powered systems,</strong> and
+            <strong>back-end modernization</strong>. Skilled in building
+            scalable microservices architectures, high-performance REST APIs,
+            and WCAG-compliant applications. Proven impact in improving system
+            performance, reducing API costs, and implementing automated CI/CD
+            pipelines.
+          </p>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="section">
+        <h2 class="section-title">Technical Arsenal</h2>
+        <div class="skills-grid">
+          <div class="skill-category glass-card">
+            <h3><i class="fas fa-code"></i> Languages</h3>
+            <div class="tags">
+              <span>Python</span><span>C++</span><span>JavaScript</span
+              ><span>PHP</span>
+            </div>
+          </div>
+          <div class="skill-category glass-card">
+            <h3><i class="fas fa-layer-group"></i> Frameworks</h3>
+            <div class="tags">
+              <span>React</span><span>.NET Core</span><span>Angular</span>
+            </div>
+          </div>
+          <div class="skill-category glass-card">
+            <h3><i class="fas fa-sitemap"></i> Architecture</h3>
+            <div class="tags">
+              <span>Microservices</span><span>Layered Arch</span
+              ><span>REST APIs</span><span>OAuth 2.0</span><span>RAG</span>
+            </div>
+          </div>
+          <div class="skill-category glass-card">
+            <h3><i class="fas fa-database"></i> Databases</h3>
+            <div class="tags">
+              <span>MySQL</span><span>MongoDB</span
+              ><span>Vector Databases</span>
+            </div>
+          </div>
+          <div class="skill-category glass-card">
+            <h3><i class="fas fa-cogs"></i> DevOps & Testing</h3>
+            <div class="tags">
+              <span>Git</span><span>GitHub Actions</span><span>Selenium</span
+              ><span>Unit Testing</span>
+            </div>
+          </div>
+          <div class="skill-category glass-card">
+            <h3><i class="fas fa-wrench"></i> Tools</h3>
+            <div class="tags">
+              <span>JIRA</span><span>Copilot</span><span>Figma AI</span
+              ><span>MCP</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section id="experience" class="section">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+          <!-- Job 1 -->
+          <div class="timeline-item glass-card">
+            <div class="timeline-date">May 2025 – Present</div>
+            <h3>Software Engineer – Full Stack LMS Modernization</h3>
+            <h4>Zeus Learning Pvt. Ltd.</h4>
+            <ul>
+              <li>
+                Architected and delivered a scalable LMS using
+                <strong>React and .NET Core microservices</strong>, integrating
+                legacy PHP and Backbone modules into a layered architecture.
+              </li>
+              <li>
+                Enhanced API performance and optimized database queries,
+                improving system response time by
+                <span class="highlight">35%</span>.
+              </li>
+              <li>
+                Ensured full <strong>WCAG compliance</strong> and established
+                automated <strong>CI/CD pipelines</strong> using GitHub Actions,
+                reducing deployment time by <span class="highlight">40%</span>.
+              </li>
+            </ul>
+          </div>
+          <!-- Job 2 -->
+          <div class="timeline-item glass-card">
+            <div class="timeline-date">Jun 2024 – May 2025</div>
+            <h3>Software Engineer – AI Tools Platform</h3>
+            <h4>Zeus Learning Pvt. Ltd.</h4>
+            <ul>
+              <li>
+                Designed and built a multi-feature AI platform leveraging
+                <strong>OpenAI APIs</strong> and vector databases using
+                <strong>RAG architecture</strong> (text-to-speech, translation,
+                captions).
+              </li>
+              <li>
+                Reduced API operational costs by
+                <span class="highlight">30%</span> through semantic caching and
+                prompt optimization, decreasing response latency by
+                <span class="highlight">25%</span>.
+              </li>
+              <li>
+                Implemented secure <strong>OAuth 2.0</strong> authentication and
+                optimized MongoDB schema for multi-tenant deployments.
+              </li>
+            </ul>
+          </div>
+          <!-- Job 3 -->
+          <div class="timeline-item glass-card">
+            <div class="timeline-date">Jan 2024 – May 2024</div>
+            <h3>Software Engineering Intern</h3>
+            <h4>Zeus Learning Pvt. Ltd.</h4>
+            <ul>
+              <li>
+                Automated end-to-end regression testing using
+                <strong>Selenium</strong>, significantly reducing manual QA
+                effort and improving release stability.
+              </li>
+              <li>
+                Contributed to full-stack feature development using
+                <strong>Angular, .NET APIs, and MySQL</strong>.
+              </li>
+              <li>
+                Participated in structured code reviews and agile sprint cycles
+                to improve code quality.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education & Achievements Section -->
+      <section id="education" class="section split-section">
+        <div class="half-section glass-card">
+          <h2 class="section-title">Education</h2>
+          <div class="edu-item">
+            <h3>B.Tech in Computer Science</h3>
+            <h4>Nirma University</h4>
+            <p>2020 – 2024 | <strong>CPI: 7.85</strong></p>
+          </div>
+        </div>
+
+        <div class="half-section glass-card">
+          <h2 class="section-title">Achievements</h2>
+          <ul class="achievements-list">
+            <li>
+              <i class="fas fa-trophy"></i> <strong>1st Place</strong> – MINeD
+              Hackathon
+            </li>
+            <li>
+              <i class="fas fa-certificate"></i> Infosys Springboard – Python
+              with Data Science
+            </li>
+            <li>
+              <i class="fas fa-laptop-code"></i> Solved
+              <strong>500+ problems</strong> across LeetCode and Codeforces
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
