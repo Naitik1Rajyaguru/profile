@@ -20,7 +20,7 @@ function updateIcon(theme) {
   themeIcon.className = theme === "dark" ? "fas fa-sun" : "fas fa-moon";
 }
 
-// --- Card 3D Tilt Effect (UI Interactivity) ---
+// --- Card UI 3D Tilt Effect ---
 const cards = document.querySelectorAll(".tilt-card");
 cards.forEach((card) => {
   card.addEventListener("mousemove", (e) => {
@@ -29,7 +29,7 @@ cards.forEach((card) => {
     const y = e.clientY - rect.top;
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -5; // Max 5 deg tilt
+    const rotateX = ((y - centerY) / centerY) * -5;
     const rotateY = ((x - centerX) / centerX) * 5;
     card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
   });
@@ -38,17 +38,19 @@ cards.forEach((card) => {
   });
 });
 
-// --- High-End Interactive 3D Physics Background (Three.js) ---
+// --- High-End SCROLL-LINKED 3D Three.js Engine ---
 const canvas = document.getElementById("bg-canvas");
 const scene = new THREE.Scene();
 
+// Camera setup
 const camera = new THREE.PerspectiveCamera(
   75,
   window.innerWidth / window.innerHeight,
   0.1,
   1000
 );
-camera.position.z = 50;
+// Start camera outside the tunnel
+camera.position.set(0, 0, 80);
 
 const renderer = new THREE.WebGLRenderer({
   canvas: canvas,
@@ -58,18 +60,32 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(window.devicePixelRatio);
 
-const particlesCount = 900;
+// Generate a deep 3D Data Tunnel
+const particlesCount = 2000;
 const geometry = new THREE.BufferGeometry();
 const positions = new Float32Array(particlesCount * 3);
-const basePositions = new Float32Array(particlesCount * 3); // Store original positions for spring effect
-const velocities = new Float32Array(particlesCount * 3); // For physics
+const basePositions = new Float32Array(particlesCount * 3);
+const velocities = new Float32Array(particlesCount * 3);
 
-// Spread particles in a wide 3D space
-for (let i = 0; i < particlesCount * 3; i++) {
-  const val = (Math.random() - 0.5) * 120;
-  positions[i] = val;
-  basePositions[i] = val;
-  velocities[i] = 0;
+for (let i = 0; i < particlesCount; i++) {
+  // Math to create a cylindrical spiral / tunnel stretching deep on Z-axis
+  const t = i * 0.1;
+  const radius = 20 + Math.random() * 25; // Hollow center radius
+  const x = Math.cos(t) * radius;
+  const y = Math.sin(t) * radius;
+  const z = -(i * 0.4) + 60; // Deep tunnel stretching backwards
+
+  positions[i * 3] = x;
+  positions[i * 3 + 1] = y;
+  positions[i * 3 + 2] = z;
+
+  basePositions[i * 3] = x;
+  basePositions[i * 3 + 1] = y;
+  basePositions[i * 3 + 2] = z;
+
+  velocities[i * 3] = 0;
+  velocities[i * 3 + 1] = 0;
+  velocities[i * 3 + 2] = 0;
 }
 
 geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
@@ -77,7 +93,7 @@ geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
 const getParticleColor = (theme) => (theme === "dark" ? 0x00ffcc : 0x2563eb);
 
 const material = new THREE.PointsMaterial({
-  size: 0.3,
+  size: 0.25,
   color: getParticleColor(savedTheme),
   transparent: true,
   opacity: 0.8,
@@ -91,92 +107,106 @@ function updateParticlesColor(theme) {
   material.color = new THREE.Color(getParticleColor(theme));
 }
 
-// Mouse Tracking for Physics in 3D Space
-const mouse = new THREE.Vector2();
-const mouse3D = new THREE.Vector3();
-let isClicking = false;
+// --- Scroll Tracking Logic ---
+let scrollPercent = 0;
+let targetScrollPercent = 0;
+const scrollProgressBar = document.getElementById("scroll-progress");
 
+document.body.onscroll = () => {
+  // Calculate how far down the user has scrolled (0.0 to 1.0)
+  targetScrollPercent =
+    (document.documentElement.scrollTop || document.body.scrollTop) /
+    ((document.documentElement.scrollHeight || document.body.scrollHeight) -
+      document.documentElement.clientHeight);
+
+  // Update top progress bar
+  scrollProgressBar.style.width = `${targetScrollPercent * 100}%`;
+};
+
+// --- Mouse Interaction Physics ---
+const mouse = new THREE.Vector2();
 window.addEventListener("mousemove", (event) => {
-  // Normalize mouse coordinates (-1 to +1)
   mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
 });
-
-// Shockwave effect on click
-window.addEventListener("mousedown", () => (isClicking = true));
-window.addEventListener("mouseup", () => (isClicking = false));
-window.addEventListener("touchstart", () => (isClicking = true));
-window.addEventListener("touchend", () => (isClicking = false));
 
 const clock = new THREE.Clock();
 
 function animate() {
   requestAnimationFrame(animate);
-  const delta = clock.getDelta();
   const time = clock.getElapsedTime();
 
-  // Map 2D mouse to 3D space approximate plane
-  mouse3D.set(mouse.x * 60, mouse.y * 40, 0);
+  // 1. Smoothly interpolate current scroll to target scroll (Lerping)
+  scrollPercent += (targetScrollPercent - scrollPercent) * 0.05;
 
+  // 2. Camera Scroll Animation (Fly through the tunnel)
+  // Starts at Z=80, flies deep into Z=-400 based on scroll
+  camera.position.z = 80 - scrollPercent * 500;
+  // Slight camera tilt down as you scroll
+  camera.rotation.x = -scrollPercent * 0.3;
+
+  // 3. Twist the tunnel based on scroll and time
+  particlesMesh.rotation.z = time * 0.05 + scrollPercent * Math.PI * 1.5;
+
+  // 4. Node Physics (Mouse Repel)
   const posAttribute = geometry.attributes.position;
   const posArray = posAttribute.array;
 
-  // Apply Physics to each particle
+  // Raycaster to find 3D position of mouse in the world
+  const vector = new THREE.Vector3(mouse.x, mouse.y, 0.5);
+  vector.unproject(camera);
+  const dir = vector.sub(camera.position).normalize();
+  const distance = -camera.position.z / dir.z;
+  // Approximate mouse position in the 3D space near the camera
+  const mouse3D = camera.position
+    .clone()
+    .add(dir.multiplyScalar(Math.abs(distance || 50)));
+
   for (let i = 0; i < particlesCount; i++) {
     const ix = i * 3;
     const iy = i * 3 + 1;
     const iz = i * 3 + 2;
 
-    // Current Position
     let px = posArray[ix];
     let py = posArray[iy];
     let pz = posArray[iz];
 
-    // Base/Original Position (add slight sine wave for idle floating)
+    // Base position with sine wave idle floating
     const bx = basePositions[ix] + Math.sin(time + i) * 0.5;
     const by = basePositions[iy] + Math.cos(time + i) * 0.5;
     const bz = basePositions[iz];
 
-    // Distance to Mouse
+    // Distance from particle to approximate mouse 3D position
     const dx = mouse3D.x - px;
     const dy = mouse3D.y - py;
     const dz = mouse3D.z - pz;
     const distToMouse = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
-    // Interaction Force (Repel from mouse)
-    let interactionRadius = isClicking ? 40 : 15; // Click makes a huge shockwave
-    let force = 0;
-
+    // Repel force
+    const interactionRadius = 25;
     if (distToMouse < interactionRadius) {
-      force = (interactionRadius - distToMouse) / interactionRadius;
-      // Push away from mouse
-      velocities[ix] -= (dx / distToMouse) * force * 2;
-      velocities[iy] -= (dy / distToMouse) * force * 2;
-      velocities[iz] -= (dz / distToMouse) * force * 2;
+      const force = (interactionRadius - distToMouse) / interactionRadius;
+      velocities[ix] -= (dx / distToMouse) * force * 1.5;
+      velocities[iy] -= (dy / distToMouse) * force * 1.5;
+      // velocities[iz] -= (dz / distToMouse) * force * 1.5; // Optional: Keep Z stable so tunnel doesn't break
     }
 
-    // Spring Force (Pull back to base position)
+    // Spring force pulling back to original geometry
     velocities[ix] += (bx - px) * 0.05;
     velocities[iy] += (by - py) * 0.05;
     velocities[iz] += (bz - pz) * 0.05;
 
-    // Apply friction/damping
+    // Friction
     velocities[ix] *= 0.85;
     velocities[iy] *= 0.85;
     velocities[iz] *= 0.85;
 
-    // Update positions based on velocity
     posArray[ix] += velocities[ix];
     posArray[iy] += velocities[iy];
     posArray[iz] += velocities[iz];
   }
 
   posAttribute.needsUpdate = true;
-
-  // Slow cinematic rotation of the whole cloud
-  particlesMesh.rotation.y = time * 0.05;
-  particlesMesh.rotation.x = time * 0.02;
-
   renderer.render(scene, camera);
 }
 
